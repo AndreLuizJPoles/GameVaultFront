@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@theme {
+  --color-gv-bg: #101318;
+  --color-gv-surface: #171c24;
+  --color-gv-elevated: #202733;
+  --color-gv-border: #2a3340;
+  --color-gv-muted: #9aa5b5;
+  --color-gv-text: #e8edf4;
+  --color-gv-accent: #66c0f4;
+  --color-gv-accent-soft: #3d8fb8;
+  --color-gv-violet: #a78bfa;
+  --color-gv-danger: #f07178;
+  --color-gv-success: #7fd99a;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --gv-bg: #101318;
+  --gv-surface: #171c24;
+  --gv-elevated: #202733;
+  --gv-border: #2a3340;
+  /* Slightly brighter muted for WCAG-friendly contrast on dark surfaces */
+  --gv-muted: #9aa5b5;
+  --gv-text: #e8edf4;
+  --gv-accent: #66c0f4;
+  --gv-accent-soft: #3d8fb8;
+  --gv-violet: #a78bfa;
+  --gv-danger: #f07178;
+  --gv-success: #7fd99a;
+  --gv-radius: 12px;
+  --gv-sidebar-width: 240px;
+  --gv-header-height: 64px;
+  --gv-bottom-nav-height: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--gv-bg);
+  color: var(--gv-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gv-accent) 35%, transparent);
+  color: var(--gv-text);
+}
+
+.gv-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.gv-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--gv-border);
+  border-radius: 999px;
+}
+
+.gv-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gv-accent) 70%, white);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.gv-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.gv-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  display: inline-flex;
+  border-radius: 0.75rem;
+  background: var(--gv-accent);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gv-bg);
+  outline: 2px solid color-mix(in srgb, var(--gv-accent) 70%, white);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .group:hover .group-hover\:scale-\[1\.03\] {
+    transform: none !important;
+  }
+}
